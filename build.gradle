@@ -4,3 +4,11 @@ android {
     compileSdk 36
     defaultConfig { applicationId 'com.meilleursprix.app'; minSdk 24; targetSdk 36; versionCode 1; versionName '1.0' }
 }
+
+// put the latest offers (deals.json + manual.csv) inside the app before packaging it
+def page = file('src/main/assets/index.html')
+if (page.exists()) {
+    def run = ['python3', 'update.py', '--embed', page.absolutePath].execute(null, projectDir)
+    run.consumeProcessOutput(System.out, System.err)
+    if (run.waitFor() != 0) throw new GradleException('update.py --embed failed')
+}
