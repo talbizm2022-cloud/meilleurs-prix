@@ -15,7 +15,7 @@ URL = ("https://api.apify.com/v2/acts/scrapersdelight~flipp-flyer-digest/"
 
 def flyers():
     body = json.dumps({"postalCode": POSTAL, "locale": "en-ca",
-                       "merchants": ASK, "maxMerchants": 30,
+                       "merchants": ASK, "maxMerchants": 15,
                        "categories": ["Groceries", "Pharmacy"]}).encode()
     req = urllib.request.Request(URL, body, {
         "Content-Type": "application/json",
