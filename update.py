@@ -85,9 +85,11 @@ def build(rows, updated):
             continue
         seen.add(key)
         d = x.get("discount")
-        regular = round(price / (1 - d / 100), 2) if price and d and 0 < d < 90 else None
+        # 50% or more usually means two different units were compared (100 g vs lb)
+        doubtful = int(bool(d and d >= 50))
+        regular = round(price / (1 - d / 100), 2) if price and d and 0 < d < 50 else None
         items.append([shop, x["name"], price, x["validTo"][:10], img, regular,
-                      int(bool(x.get("isMultiProductBundle"))), x["validFrom"][:10]])
+                      int(bool(x.get("isMultiProductBundle"))), x["validFrom"][:10], doubtful])
     shops = list(SHOPS)
     items += manual(shops)
     stamp = datetime.datetime.now(datetime.timezone.utc).isoformat(timespec="seconds")
