@@ -6,7 +6,8 @@ POSTAL = "H2X1Y6"  # change to your Montreal postal code
 # order matters: the app stores the position of each shop
 SHOPS = ["Walmart", "Super C", "Costco", "Marché Atlas", "Supermarché Épilys",
          "Dollarama", "IGA", "Uniprix", "Pharmaprix", "Jean Coutu",
-         "Intermarché Lagoria", "Maxi", "Metro", "Adonis", "Tigre Géant"]
+         "Intermarché Lagoria", "Maxi", "Metro", "Adonis", "Tigre Géant",
+         "Sami Fruits"]
 ALIAS = {"Uniprix Sante": "Uniprix", "Giant Tiger": "Tigre Géant",
          "Marché Adonis": "Adonis"}
 ASK = ["Walmart", "Super C", "Costco", "IGA", "Maxi", "Metro", "Uniprix",
@@ -57,6 +58,8 @@ def manual(shops, path="manual.csv"):
             # an offer without a valid end date would never disappear
             if not (store and name and price and re.fullmatch(r"\d{4}-\d\d-\d\d", end)):
                 continue
+            # "sami fruits" and "Sami Fruits" are the same shop
+            store = next((s for s in shops if s.casefold() == store.casefold()), store)
             if store not in shops:
                 shops.append(store)
             regular = number(x.get("regular"))
